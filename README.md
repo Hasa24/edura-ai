@@ -1,6 +1,6 @@
 # 🎓 Edura AI — Multimodal Ed-Tech Chatbot
 
-> A production-ready intelligent tutoring system with RAG, multimodal input, and tool-calling capabilities — built for the igebra.ai AI Intern Assignment.
+> A production-ready intelligent tutoring system with RAG, multimodal input, and tool-calling capabilities.
 
 ---
 
@@ -57,7 +57,7 @@ Injected into System Prompt as Context
 Groq LLM generates grounded response
     │
     ▼
-RAG source badges shown in UI
+RAG source 
 ```
 
 ### Knowledge Base Topics
@@ -72,65 +72,6 @@ RAG source badges shown in UI
 
 ---
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- A free [Groq API key](https://console.groq.com)
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/YOUR_USERNAME/edura-ai.git
-cd edura-ai
-npm install
-```
-
-### 2. Set Up Environment
-
-```bash
-cp .env.local.example .env.local
-```
-
-Edit `.env.local`:
-```env
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-Get a free API key at: https://console.groq.com/keys
-
-### 3. Run Development Server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🌐 Deployment on Vercel
-
-### Option A: One-Click Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/edura-ai)
-
-### Option B: Manual Deploy
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-
-# Set environment variable
-vercel env add GROQ_API_KEY
-```
-
-Then add `GROQ_API_KEY` in Vercel Dashboard → Project → Settings → Environment Variables.
-
----
 
 ## 🎮 Demo Guide
 
@@ -199,23 +140,7 @@ edura-ai/
 
 ---
 
-## 🔧 Extending the Knowledge Base
-
-Add new topics to `app/lib/knowledge-base.ts`:
-
-```typescript
-{
-  id: "your-topic-id",
-  topic: "Subject - Topic Name",
-  keywords: ["keyword1", "keyword2", "keyword3"],
-  content: `Your educational content here. The more detailed and accurate, 
-  the better the RAG responses will be.`
-}
-```
-
----
-
-## 🛠️ Tech Stack
+ Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -231,36 +156,4 @@ Add new topics to `app/lib/knowledge-base.ts`:
 
 ---
 
-## 🔑 Key Design Decisions
 
-1. **In-memory RAG over vector DB**: Chosen for zero-dependency deployment on Vercel Edge. Easily replaceable with Pinecone/pgvector for production scale.
-
-2. **TF-IDF retrieval**: Lightweight, deterministic, and explainable. Works without embeddings API calls, keeping costs zero.
-
-3. **SSE streaming**: Provides real-time feedback for long responses without WebSocket complexity.
-
-4. **Edge Runtime**: Eliminates cold starts; responses begin within ~100ms.
-
-5. **Model switching**: Automatically uses the vision model (`llama-3.2-11b-vision-preview`) when an image is detected, falling back to the faster text model.
-
----
-
-## 📈 Future Improvements
-
-- [ ] Persistent vector store (Pinecone / pgvector)
-- [ ] Embedding-based semantic search (OpenAI or HuggingFace embeddings)
-- [ ] User authentication + chat history (Supabase)
-- [ ] Voice input/output (Web Speech API)
-- [ ] LaTeX rendering for math equations
-- [ ] File upload for PDFs (textbook ingestion)
-- [ ] Multi-language support
-
----
-
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
-
----
-
-**Built with ❤️ for the igebra.ai AI Intern Assignment**
